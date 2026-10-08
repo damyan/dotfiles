@@ -58,7 +58,6 @@ nmap <silent> [op :set paste<CR>
 nmap <silent> ]op :set nopaste<CR>
 nmap <silent> gn :NERDTreeToggle<CR>
 nmap <silent> gw "_yiw:s/\(\%#\w\+\)\(\_W\+\)\(\w\+\)/\3\2\1/<CR><C-o>:noh<CR>
-nmap <silent> gr :GoRun %<CR>
 
 nmap <silent> g/ :RecentNotes<CR>
 
@@ -80,16 +79,6 @@ nmap <silent> G` i`<Esc>eA`<Esc>
 nmap <silent> g' i'<Esc>ea'<Esc>
 nmap <silent> G' i'<Esc>eA'<Esc>
 
-nmap <silent> gm :GoDecls<CR>
-nmap <silent> gM :GoDeclsDir<CR>
-
-map <F12> :GoDebugStop<CR>
-"map <F11> :GoDebugStep<CR>
-"map <F10> :GoDebugNext<CR>
-"map <F9> :GoDebugBreakpoint<CR>
-"map <F8> :GoDebugHalt<CR>
-map <F6> :GoDebugStart<CR>
-"map <F5> :GoDebugContinue<CR>
 
 cmap w!! w !sudo tee % > /dev/null
 
@@ -133,7 +122,6 @@ hi diffRemoved cterm=NONE ctermfg=DarkRed
 " vundle plugins
 set rtp+=~/.vim/bundle/Vundle.vim
 call vundle#begin()
-Plugin 'fatih/vim-go'
 Plugin 'Lokaltog/vim-powerline'
 Plugin 'preservim/nerdtree'
 Plugin 'xolox/vim-misc'
@@ -142,14 +130,34 @@ Plugin 'tpope/vim-unimpaired'
 Plugin 'tpope/vim-commentary'
 Plugin 'tpope/vim-fugitive'
 Plugin 'kien/ctrlp.vim'
-Plugin 'vim-syntastic/syntastic'
+Plugin 'chrisbra/csv.vim'
+Plugin 'prabirshrestha/vim-lsp'
+Plugin 'mattn/vim-lsp-settings'
+Plugin 'prabirshrestha/asyncomplete.vim'
+Plugin 'prabirshrestha/asyncomplete-lsp.vim'
+Plugin 'prabirshrestha/asyncomplete-gocode.vim'
+Plugin 'hashivim/vim-terraform.git'
 call vundle#end()
+
+" LSP keymaps (vim-lsp; active only in buffers with a language server)
+nmap <silent> gd  <plug>(lsp-definition)
+nmap <silent> gD  <plug>(lsp-peek-definition)
+nmap <silent> gI  <plug>(lsp-implementation)
+nmap <silent> gy  <plug>(lsp-type-definition)
+nmap <silent> gr  <plug>(lsp-references)
+nmap <silent> K   <plug>(lsp-hover)
+nmap <silent> gs  <plug>(lsp-signature-help)
+nmap <silent> go  <plug>(lsp-document-symbol)
+nmap <silent> gO  <plug>(lsp-workspace-symbol)
+nmap <silent> gR  <plug>(lsp-rename)
+nmap <silent> ga  <plug>(lsp-code-action)
+nmap <silent> ]d  <plug>(lsp-next-diagnostic)
+nmap <silent> [d  <plug>(lsp-previous-diagnostic)
+nmap <silent> gl  :LspDocumentDiagnostics<CR>
 
 filetype on
 filetype plugin on
 filetype plugin indent on
-let g:go_fmt_command = "goimports"
-let g:go_auto_type_info = 1
 
 " always show EOFs. show tabs, unless go file
 set listchars=tab:▸\ ,eol:¬
