@@ -132,7 +132,7 @@ export LC_ALL="en_US.UTF-8"
 export LOCALDOMAIN="0x4711.org"
 export LSCOLORS=ExBxcxdxCxegedabagacad
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin:/sbin:/usr/sbin:$GOPATH/bin:$HOME/bin:$HOME/.krew/bin:$PATH"
-export PATH="$(brew --prefix)/opt/python@3.12/libexec/bin:$PATH"
+# export PATH="$(brew --prefix)/opt/python@3.12/libexec/bin:$PATH"
 export TERM=xterm-256color
 
 echo -e "\033[0;31mHostname \033[1;37m: \033[1;33m$(hostname)"
@@ -162,6 +162,15 @@ alias kc='export KUBECONFIG=$HOME/.kube/all-cluster-config.yaml && kubectx'
 alias kd='kubectl describe'
 alias kn='kubectl -n '
 alias ctk='set-kubeconfig $(paste-clipboard-to-temp)'
+alias kv4='KUBECONFIG=$HOME/Repos/gardener/example/gardener-local/kind/extensions/kubeconfig $HOME/Repos/gardener/hack/usage/generate-admin-kubeconf.sh --namespace garden-onmetal --shoot-name v4-v6-test > $HOME/.admin-kubeconf-v4.yaml && set-kubeconfig $HOME/.admin-kubeconf-v4.yaml'
+alias kv6='KUBECONFIG=$HOME/Repos/gardener/example/gardener-local/kind/extensions/kubeconfig $HOME/Repos/gardener/hack/usage/generate-admin-kubeconf.sh --namespace garden-onmetal --shoot-name v6-v4-test > $HOME/.admin-kubeconf-v6.yaml && set-kubeconfig $HOME/.admin-kubeconf-v6.yaml'
+alias clkg='set-kubeconfig $HOME/Repos/gardener/example/gardener-local/kind/extensions/kubeconfig'
+alias ckv4='set-kubeconfig $HOME/.admin-kubeconf-v4.yaml'
+alias ckv6='set-kubeconfig $HOME/.admin-kubeconf-v6.yaml'
+alias ckg="kubectl get secrets -n garden gardener -o jsonpath='{.data.kubeconfig}' | base64 -d > $HOME/.kube/garden.yaml && yq -i '.clusters[0].cluster.proxy-url = \"socks5://localhost:1081\"' ~/.kube/garden.yaml && export KUBECONFIG=$HOME/.kube/garden.yaml"
+alias ckvg="kubectl get secrets -n garden shoot-access-virtual-garden-flux -o jsonpath='{.data.kubeconfig}' | base64 -d > $HOME/.kube/virtual-garden.yaml && export KUBECONFIG=$HOME/.kube/virtual-garden.yaml"
+alias cks="kubectl get secrets -n shoot--infra--wdf4a gardener -o jsonpath='{.data.kubeconfig}' | base64 -d  > $HOME/.kube/shoot.yaml && yq -i '.clusters[0].cluster.proxy-url = \"socks5://localhost:1081\"' ~/.kube/shoot.yaml && export KUBECONFIG=$HOME/.kube/shoot.yaml"
+alias cksai="kubectl get secrets -n shoot--infra--wdf4ai gardener -o jsonpath='{.data.kubeconfig}' | base64 -d  > $HOME/.kube/aishoot.yaml && yq -i '.clusters[0].cluster.proxy-url = \"socks5://localhost:1081\"' ~/.kube/aishoot.yaml && export KUBECONFIG=$HOME/.kube/aishoot.yaml"
 alias mcoff='$HOME/bin/mcafee-start-stop.sh stop'
 alias mcon='$HOME/bin/mcafee-start-stop.sh start'
 alias realpath='grealpath'
@@ -238,8 +247,11 @@ __git_complete gco _git_checkout
 __git_complete gd _git_diff
 __git_complete gp _git_push
 
-alias sc="export KUBECONFIG=$HOME/.kube/all-cluster-config.yaml"
+alias sc="export KUBECONFIG=\$HOME/.kube/all-cluster-config.yaml"
 alias usc="unset KUBECONFIG"
+
+alias tf="terraform"
+complete -C "$(which terraform)" tf
 
 # create and enter directory
 mcd() { mkdir -p "$1" && cd "$1"; }
@@ -261,6 +273,9 @@ function set-kubeconfig() {
 # ssh agent
 eval `keychain -q id_ed25519 --eval`
 
+# sap github cli
+alias sgh="GH_HOST=github.tools.sap gh"
+alias ssgh="GH_HOST=github.sap.tools gh"
 # git bash by default
 # GIT_PROMPT_ONLY_IN_REPO=1; source ~/.bash-git-prompt/gitprompt.sh
 
@@ -271,6 +286,9 @@ eval "$(starship init bash)"
 # also needed for sops
 export GPG_TTY=$(tty)
 
+
+# speed up pi starting time
+export PI_OFFLINE=1
 alias get-config4='curl -X POST -H "Content-Type: application/json" -d '\''{ "command": "config-get", "service": [ "dhcp4" ] }'\'' http://10.96.10.3:8000/ | jq'
 alias get-config6='curl -X POST -H "Content-Type: application/json" -d '\''{ "command": "config-get", "service": [ "dhcp6" ] }'\'' http://10.96.10.3:8000/ | jq'
 alias get-leases4='curl -X POST -H "Content-Type: application/json" -d '\''{ "command": "lease4-get-all", "service": [ "dhcp4" ] }'\'' http://10.96.10.3:8000/ | jq'
@@ -292,3 +310,5 @@ export PATH=$(brew --prefix)/opt/gnu-sed/libexec/gnubin:$PATH
 export PATH=$(brew --prefix)/opt/gnu-tar/libexec/gnubin:$PATH
 export PATH=$(brew --prefix)/opt/grep/libexec/gnubin:$PATH
 export PATH=$(brew --prefix)/opt/gzip/bin:$PATH
+[ -n "$GCTL_SESSION_ID" ] || [ -n "$TERM_SESSION_ID" ] || export GCTL_SESSION_ID=$(uuidgen)
+. '/Users/I542373/.local/bin/env'
