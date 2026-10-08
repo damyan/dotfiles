@@ -140,6 +140,10 @@ Plugin 'hashivim/vim-terraform.git'
 call vundle#end()
 
 " LSP keymaps (vim-lsp; active only in buffers with a language server)
+" autocmd ColorScheme * highlight Pmenu ctermbg=darkgray
+autocmd ColorScheme * highlight PmenuSel ctermfg=black ctermbg=white
+highlight Pmenu ctermbg=darkgray
+highlight PmenuSel ctermbg=white
 nmap <silent> gd  <plug>(lsp-definition)
 nmap <silent> gD  <plug>(lsp-peek-definition)
 nmap <silent> gI  <plug>(lsp-implementation)
