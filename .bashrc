@@ -132,7 +132,6 @@ export LC_ALL="en_US.UTF-8"
 export LOCALDOMAIN="0x4711.org"
 export LSCOLORS=ExBxcxdxCxegedabagacad
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin:/sbin:/usr/sbin:$GOPATH/bin:$HOME/bin:$HOME/.krew/bin:$PATH"
-# export PATH="$(brew --prefix)/opt/python@3.12/libexec/bin:$PATH"
 export TERM=xterm-256color
 
 echo -e "\033[0;31mHostname \033[1;37m: \033[1;33m$(hostname)"
@@ -234,6 +233,7 @@ alias gsh="git show"
 alias gshl="git shortlog -sn"
 alias gucb="branch=\$(git branch --show-current); git checkout main; git pull; git checkout \$branch; git rebase main"
 alias gucbm="branch=\$(git branch --show-current); git checkout master; git pull; git checkout \$branch; git rebase master"
+alias pin="pi --no-session"
 
 alias cl="claude"
 alias ccl="cd \$HOME/claude && claude"
@@ -289,6 +289,7 @@ export GPG_TTY=$(tty)
 
 # speed up pi starting time
 export PI_OFFLINE=1
+export PI_HYPERLINKS=1
 alias get-config4='curl -X POST -H "Content-Type: application/json" -d '\''{ "command": "config-get", "service": [ "dhcp4" ] }'\'' http://10.96.10.3:8000/ | jq'
 alias get-config6='curl -X POST -H "Content-Type: application/json" -d '\''{ "command": "config-get", "service": [ "dhcp6" ] }'\'' http://10.96.10.3:8000/ | jq'
 alias get-leases4='curl -X POST -H "Content-Type: application/json" -d '\''{ "command": "lease4-get-all", "service": [ "dhcp4" ] }'\'' http://10.96.10.3:8000/ | jq'
